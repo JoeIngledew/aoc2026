@@ -8,7 +8,13 @@ fn line_to_id(line: &str) -> u64 {
 
 fn solve_part_1(xs: Vec<u64>) -> u64 {
     let counts = xs.iter().counts();
-    counts.iter().sorted_by(|(_, a), (_, b)| a.cmp(b)).rev().take(3).map(|(a,_)| **a).product()
+    counts
+        .iter()
+        .sorted_by(|(_, a), (_, b)| a.cmp(b))
+        .rev()
+        .take(3)
+        .map(|(a, _)| **a)
+        .product()
 }
 
 pub fn part_one(input: &str) -> Option<u64> {
@@ -22,7 +28,12 @@ pub fn part_one(input: &str) -> Option<u64> {
 pub fn part_two(input: &str) -> Option<u64> {
     let xs: Vec<u64> = input.lines().map(line_to_id).collect();
     let counts = xs.iter().counts();
-    let result = counts.iter().sorted_by(|(_,a), (_,b)| a.cmp(b)).take(3).map(|(a,_)| **a).product();
+    let result = counts
+        .iter()
+        .sorted_by(|(_, a), (_, b)| a.cmp(b))
+        .take(3)
+        .map(|(a, _)| **a)
+        .product();
     Some(result)
 }
 
